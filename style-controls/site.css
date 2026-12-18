@@ -1,0 +1,274 @@
+:root {
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --font-display: var(--font-body);
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font: 16px/1.55 var(--font-body);
+  color: var(--text);
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 26px clamp(14px, 4vw, 45px) 50px;
+}
+main a {
+  color: var(--info);
+  text-underline-offset: 4px;
+}
+header {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  margin: 21px 0 10px;
+  max-width: 30ch;
+}
+header p,
+section p {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 78ch;
+  color: var(--text-dim);
+  margin: 6px 0 16px;
+}
+nav.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: static;
+  font-size: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.top strong {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.top strong:before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--info);
+  box-shadow:
+    inset 0 0 0 3px var(--bg),
+    inset 0 0 0 4px var(--info);
+  border-radius: 5px;
+}
+.top a {
+  font-weight: 550;
+  text-decoration: none;
+}
+.tour {
+  margin: 24px 0 32px;
+  padding: 0;
+}
+.tour figure {
+  margin: 16px 0;
+}
+.tour h2 {
+  font-size: clamp(21px, 3vw, 26px);
+  line-height: 1.25;
+  margin: 22px 0 8px;
+  letter-spacing: -0.025em;
+}
+.tour h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+.routes,
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.routes a {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--surface);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.routes a:hover {
+  border-color: var(--info);
+}
+.routes small,
+.mini {
+  display: block;
+  font: 12px/1.55 var(--font-mono);
+  color: var(--text-dim);
+  margin: 0 0 6px;
+}
+.routes span {
+  font-weight: 400;
+  color: var(--text-dim);
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.trace {
+  padding: 18px 20px;
+  background: var(--stage), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.track button {
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border-bright);
+  border-radius: 7px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  font: 600 14px/1.4 var(--font-body);
+}
+.track button + button:before {
+  content: "→";
+  color: var(--text-dim);
+  position: absolute;
+  left: -17px;
+  top: calc(50% - 10px);
+}
+.track button[aria-pressed="true"] {
+  border-color: var(--info);
+  box-shadow: 0 0 0 1px var(--info);
+  background: color-mix(in srgb, var(--info) 9%, var(--surface));
+  color: var(--info);
+}
+.trace pre,
+.tour pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 16px 0 12px;
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font: 14px/1.6 var(--font-mono);
+  color: var(--text);
+}
+.trace p {
+  color: var(--text);
+  max-width: 80ch;
+  margin: 12px 0 6px;
+}
+.trace a,
+.proof a,
+.notes a {
+  font-size: 14px;
+}
+.tour figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: var(--text-dim);
+}
+.proof {
+  gap: 0 24px;
+}
+.proof article {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.proof p {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+.notes {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.notes p,
+footer p {
+  font-size: 14px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--text-dim);
+  margin-top: 28px;
+}
+code {
+  font: 0.93em var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.lab {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .routes,
+  .proof {
+    grid-template-columns: 1fr;
+  }
+  .track {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .track button + button:before {
+    content: none;
+  }
+  .trace {
+    padding: 12px;
+  }
+  .top strong {
+    width: 100%;
+  }
+  nav.top {
+    gap: 8px 16px;
+  }
+  .lab .toolbar select {
+    font-size: 12px;
+  }
+}
+main,
+header {
+  display: block;
+}
+main .lab {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.trace .scene[hidden] {
+  display: none;
+}
+.trace .scene {
+  position: static;
+  display: block;
+}
+.trace p {
+  background: var(--surface);
+  padding: 6px 0;
+}
+.trace .track button {
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

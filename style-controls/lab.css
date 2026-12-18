@@ -1,0 +1,447 @@
+.lab {
+  --ink: var(--foreground, var(--text, #142937));
+  --soft: var(--muted-foreground, var(--text-dim, #506475));
+  --paper: var(--card, var(--surface, #fff));
+  --line: var(--border, #d6dfe6);
+  --blue: var(--info, #1464a2);
+  --tint: color-mix(in srgb, var(--blue) 8%, var(--paper));
+  --code: var(--font-mono, ui-monospace, monospace);
+  margin: 0 auto;
+  color: var(--ink);
+  font: 14px/1.45 var(--font-sans, var(--font-body, sans-serif));
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.lab * {
+  box-sizing: border-box;
+}
+.lab :is(button, select, input) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+.lab button,
+.lab select,
+.lab .cell {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 7px;
+  padding: 6px 10px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.lab button:hover,
+.lab select:hover,
+.lab .cell:focus-within {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.lab [hidden] {
+  display: none !important;
+}
+.lab .controls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding-bottom: 12px;
+}
+.lab .controls button {
+  padding: 10px 2px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+}
+.lab .controls button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--line));
+}
+.lab button svg {
+  height: 17px;
+  width: 17px;
+  flex-shrink: 0;
+}
+.lab .toolbar,
+.lab .row,
+.lab .ruler {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.lab .toolbar {
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.lab label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lab select {
+  color: var(--ink);
+  padding: 6px;
+}
+.lab .canvas {
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  background: var(--tint);
+  position: relative;
+  isolation: isolate;
+}
+.lab .canvas:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
+  background-size: 15px 15px;
+}
+.lab .ruler {
+  max-width: 580px;
+  margin: auto;
+  flex-wrap: nowrap;
+}
+.lab #width {
+  flex: 1;
+  width: 40px;
+  cursor: ew-resize;
+  margin: 0;
+}
+.lab #readout,
+.lab #native {
+  font: 12px/1.5 var(--code);
+  color: var(--soft);
+}
+.lab .stage {
+  min-height: 186px;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 14px;
+}
+.lab #fit {
+  position: relative;
+  max-width: 100%;
+  margin: auto;
+}
+.lab #box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  container: card / inline-size;
+  transform-origin: top left;
+  display: flow-root;
+}
+.lab #sample {
+  padding: 24px;
+  border: 2px solid #327967;
+  border-radius: 20px;
+  background: #fffef9;
+  color: #113b34;
+  text-align: left;
+  font:
+    16px/1.32 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  overflow-wrap: anywhere;
+  box-shadow: 0 5px 12px #183b4110;
+}
+.lab .product {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab .product > div {
+  flex: 1;
+  min-width: min(100%, 130px);
+}
+.lab .product svg {
+  max-width: 100%;
+  height: auto;
+}
+.lab .product strong {
+  display: block;
+  font-size: 1.34em;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: inherit;
+}
+.lab .product span {
+  display: block;
+  color: #4d645e;
+  margin-top: 5px;
+}
+@container card (max-width:420px) {
+  .lab #sample {
+    padding: 16px;
+    border: 1px solid #bb542a;
+    border-radius: 8px;
+  }
+  .lab .product {
+    gap: 10px;
+  }
+  .lab .product svg {
+    width: 58px;
+  }
+}
+.lab #native {
+  text-align: center;
+}
+.lab .editor {
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 16px;
+  background: var(--paper);
+}
+.lab .row b {
+  margin-right: auto;
+  font-size: 15px;
+}
+.lab #defLabel {
+  cursor: pointer;
+}
+.lab .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.lab .cell {
+  cursor: text;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  padding: 8px 10px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.lab .cell input {
+  border: 0;
+  background: transparent;
+  font: 600 19px/1.25 var(--code);
+  width: 100%;
+  padding: 0;
+  color: var(--ink);
+  outline: 0;
+}
+.lab .cell .origin {
+  grid-column: 1/-1;
+  font: 11px/1.35 var(--code);
+}
+.lab .cell.edited {
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.lab .edited .origin,
+.lab .edited input {
+  color: var(--blue);
+}
+.lab #actions {
+  gap: 6px;
+}
+.lab #actions button:first-child {
+  background: color-mix(in srgb, var(--blue) 65%, #102f50);
+  color: #fff;
+  border-color: transparent;
+}
+.lab #tip,
+.lab #measure,
+.lab figcaption {
+  font: 13px/1.5 var(--font-sans, var(--font-body, sans-serif));
+  margin: 10px 0 0;
+  color: var(--soft);
+  max-width: none;
+}
+.lab .outputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--paper);
+}
+.lab .outputs > div {
+  min-width: 0;
+  padding: 14px 16px;
+}
+.lab .outputs > div + div {
+  border-left: 1px solid var(--line);
+}
+.lab .overline {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.lab .overline span {
+  font: 12px var(--code);
+  color: var(--blue);
+}
+.lab pre {
+  color: var(--ink);
+  font: 12px/1.55 var(--code);
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 0;
+  padding: 0;
+  max-height: 255px;
+  overflow: auto;
+  background: transparent;
+}
+.lab details {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding: 12px 0;
+  background: transparent;
+}
+.lab summary {
+  cursor: pointer;
+  color: var(--blue);
+  font: 13px/1.5 var(--code);
+  overflow-wrap: anywhere;
+}
+.lab #clear {
+  margin-top: 10px;
+  font-size: 12px;
+}
+@container (max-width:660px) {
+  .lab .controls {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lab .toolbar label {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+  .lab .toolbar select {
+    width: 100%;
+  }
+  .lab .toolbar label:first-child {
+    flex: 1.35;
+  }
+  .lab .toolbar {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .lab .editor {
+    padding: 12px;
+  }
+  .lab .row {
+    gap: 8px;
+  }
+  .lab .cell {
+    padding: 7px;
+  }
+  .lab .fields:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (max-width:490px) {
+  .lab .outputs {
+    display: block;
+  }
+  .lab .outputs > div + div {
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .lab .canvas {
+    padding: 10px;
+  }
+  .lab .ruler {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .lab .stage {
+    min-height: 140px;
+  }
+  .lab .controls button {
+    font-size: 13px;
+  }
+  .lab .row b {
+    width: 100%;
+  }
+  .lab #defLabel {
+    margin-right: auto;
+  }
+  .lab #native {
+    font-size: 11px;
+  }
+}
+
+.lab .product svg {
+  border-radius: 10px;
+}
+.lab #data,
+.lab #css {
+  tab-size: 2;
+}
+.lab .stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab {
+  width: 100%;
+}
+.lab .outputs pre {
+  max-height: 220px;
+}
+.lab .cell input:focus-visible {
+  outline: 0;
+}
+.lab .cell:focus-within {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.lab .stage {
+  overflow: hidden;
+}
+.lab .controls button[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--blue) 68%, var(--ink));
+}
+.lab #native,
+.lab #readout,
+.lab .cell,
+.lab #tip,
+.lab figcaption,
+.lab .toolbar {
+  color: color-mix(in srgb, var(--soft) 72%, var(--ink));
+}
+.lab .cell .unit {
+  font-size: 12px;
+  color: inherit;
+}
+.lab .cell .origin {
+  overflow-wrap: anywhere;
+}
+.lab .outputs pre {
+  scrollbar-width: thin;
+}
+.lab .outputs .overline span,
+.lab summary {
+  color: color-mix(in srgb, var(--blue) 70%, var(--ink));
+}

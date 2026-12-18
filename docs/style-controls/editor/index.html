@@ -1,0 +1,1660 @@
+<!doctype html><html lang="en" data-register="blueprint"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Which values should an editor save? · Style</title>
+
+
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *, body:has(> .ve-toc) main [id]) { scroll-margin-top: 4rem; }
+/* a.sub links an h3 subsection: the top bar leaves it out (its section is marked instead); data-layout="side" turns the bar into a
+   left column on a wide screen, where subsections show indented */
+.ve-toc a.sub { display: none; }
+@media screen and (min-width: 72rem) {
+  body:has(> .ve-toc[data-layout="side"]) main { margin-left: max(16rem, (100% - 64rem) / 2); max-width: min(64rem, 100% - 16rem); }
+  .ve-toc[data-layout="side"] { position: fixed; inset: 0 auto 0 0; width: 14rem; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: var(--s-8) var(--s-4); border-bottom: 0; overflow-y: auto; }
+  .ve-toc[data-layout="side"] > div { flex: none; flex-direction: column; gap: 0; padding: 0; overflow: visible; mask-image: none; }
+  .ve-toc[data-layout="side"] a { padding: var(--s-1) var(--s-2); white-space: normal; }
+  .ve-toc[data-layout="side"] a.sub { display: block; padding-left: calc(var(--s-2) + 1.2em); }
+  .ve-toc[data-layout="side"] .pos { order: -1; padding: 0 var(--s-2); }
+}
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+</style><style>:root {
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --font-display: var(--font-body);
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font: 16px/1.55 var(--font-body);
+  color: var(--text);
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 26px clamp(14px, 4vw, 45px) 50px;
+}
+main a {
+  color: var(--info);
+  text-underline-offset: 4px;
+}
+header {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  margin: 21px 0 10px;
+  max-width: 30ch;
+}
+header p,
+section p {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 78ch;
+  color: var(--text-dim);
+  margin: 6px 0 16px;
+}
+nav.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: static;
+  font-size: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.top strong {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.top strong:before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--info);
+  box-shadow:
+    inset 0 0 0 3px var(--bg),
+    inset 0 0 0 4px var(--info);
+  border-radius: 5px;
+}
+.top a {
+  font-weight: 550;
+  text-decoration: none;
+}
+.tour {
+  margin: 24px 0 32px;
+  padding: 0;
+}
+.tour figure {
+  margin: 16px 0;
+}
+.tour h2 {
+  font-size: clamp(21px, 3vw, 26px);
+  line-height: 1.25;
+  margin: 22px 0 8px;
+  letter-spacing: -0.025em;
+}
+.tour h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+.routes,
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.routes a {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  background: var(--surface);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.routes a:hover {
+  border-color: var(--info);
+}
+.routes small,
+.mini {
+  display: block;
+  font: 12px/1.55 var(--font-mono);
+  color: var(--text-dim);
+  margin: 0 0 6px;
+}
+.routes span {
+  font-weight: 400;
+  color: var(--text-dim);
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.trace {
+  padding: 18px 20px;
+  background: var(--stage), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.track button {
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border-bright);
+  border-radius: 7px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  font: 600 14px/1.4 var(--font-body);
+}
+.track button + button:before {
+  content: "→";
+  color: var(--text-dim);
+  position: absolute;
+  left: -17px;
+  top: calc(50% - 10px);
+}
+.track button[aria-pressed="true"] {
+  border-color: var(--info);
+  box-shadow: 0 0 0 1px var(--info);
+  background: color-mix(in srgb, var(--info) 9%, var(--surface));
+  color: var(--info);
+}
+.trace pre,
+.tour pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 16px 0 12px;
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font: 14px/1.6 var(--font-mono);
+  color: var(--text);
+}
+.trace p {
+  color: var(--text);
+  max-width: 80ch;
+  margin: 12px 0 6px;
+}
+.trace a,
+.proof a,
+.notes a {
+  font-size: 14px;
+}
+.tour figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: var(--text-dim);
+}
+.proof {
+  gap: 0 24px;
+}
+.proof article {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.proof p {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+.notes {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+.notes p,
+footer p {
+  font-size: 14px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--text-dim);
+  margin-top: 28px;
+}
+code {
+  font: 0.93em var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.lab {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .routes,
+  .proof {
+    grid-template-columns: 1fr;
+  }
+  .track {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .track button + button:before {
+    content: none;
+  }
+  .trace {
+    padding: 12px;
+  }
+  .top strong {
+    width: 100%;
+  }
+  nav.top {
+    gap: 8px 16px;
+  }
+  .lab .toolbar select {
+    font-size: 12px;
+  }
+}
+main,
+header {
+  display: block;
+}
+main .lab {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.trace .scene[hidden] {
+  display: none;
+}
+.trace .scene {
+  position: static;
+  display: block;
+}
+.trace p {
+  background: var(--surface);
+  padding: 6px 0;
+}
+.trace .track button {
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.lab {
+  --ink: var(--foreground, var(--text, #142937));
+  --soft: var(--muted-foreground, var(--text-dim, #506475));
+  --paper: var(--card, var(--surface, #fff));
+  --line: var(--border, #d6dfe6);
+  --blue: var(--info, #1464a2);
+  --tint: color-mix(in srgb, var(--blue) 8%, var(--paper));
+  --code: var(--font-mono, ui-monospace, monospace);
+  margin: 0 auto;
+  color: var(--ink);
+  font: 14px/1.45 var(--font-sans, var(--font-body, sans-serif));
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.lab * {
+  box-sizing: border-box;
+}
+.lab :is(button, select, input) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+.lab button,
+.lab select,
+.lab .cell {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 7px;
+  padding: 6px 10px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.lab button:hover,
+.lab select:hover,
+.lab .cell:focus-within {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.lab [hidden] {
+  display: none !important;
+}
+.lab .controls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding-bottom: 12px;
+}
+.lab .controls button {
+  padding: 10px 2px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+}
+.lab .controls button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--line));
+}
+.lab button svg {
+  height: 17px;
+  width: 17px;
+  flex-shrink: 0;
+}
+.lab .toolbar,
+.lab .row,
+.lab .ruler {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.lab .toolbar {
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+.lab label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lab select {
+  color: var(--ink);
+  padding: 6px;
+}
+.lab .canvas {
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+  background: var(--tint);
+  position: relative;
+  isolation: isolate;
+}
+.lab .canvas:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
+  background-size: 15px 15px;
+}
+.lab .ruler {
+  max-width: 580px;
+  margin: auto;
+  flex-wrap: nowrap;
+}
+.lab #width {
+  flex: 1;
+  width: 40px;
+  cursor: ew-resize;
+  margin: 0;
+}
+.lab #readout,
+.lab #native {
+  font: 12px/1.5 var(--code);
+  color: var(--soft);
+}
+.lab .stage {
+  min-height: 186px;
+  display: grid;
+  place-items: center;
+  padding: 20px 0 14px;
+}
+.lab #fit {
+  position: relative;
+  max-width: 100%;
+  margin: auto;
+}
+.lab #box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  container: card / inline-size;
+  transform-origin: top left;
+  display: flow-root;
+}
+.lab #sample {
+  padding: 24px;
+  border: 2px solid #327967;
+  border-radius: 20px;
+  background: #fffef9;
+  color: #113b34;
+  text-align: left;
+  font:
+    16px/1.32 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  overflow-wrap: anywhere;
+  box-shadow: 0 5px 12px #183b4110;
+}
+.lab .product {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab .product > div {
+  flex: 1;
+  min-width: min(100%, 130px);
+}
+.lab .product svg {
+  max-width: 100%;
+  height: auto;
+}
+.lab .product strong {
+  display: block;
+  font-size: 1.34em;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: inherit;
+}
+.lab .product span {
+  display: block;
+  color: #4d645e;
+  margin-top: 5px;
+}
+@container card (max-width:420px) {
+  .lab #sample {
+    padding: 16px;
+    border: 1px solid #bb542a;
+    border-radius: 8px;
+  }
+  .lab .product {
+    gap: 10px;
+  }
+  .lab .product svg {
+    width: 58px;
+  }
+}
+.lab #native {
+  text-align: center;
+}
+.lab .editor {
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 16px;
+  background: var(--paper);
+}
+.lab .row b {
+  margin-right: auto;
+  font-size: 15px;
+}
+.lab #defLabel {
+  cursor: pointer;
+}
+.lab .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.lab .cell {
+  cursor: text;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  padding: 8px 10px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.lab .cell input {
+  border: 0;
+  background: transparent;
+  font: 600 19px/1.25 var(--code);
+  width: 100%;
+  padding: 0;
+  color: var(--ink);
+  outline: 0;
+}
+.lab .cell .origin {
+  grid-column: 1/-1;
+  font: 11px/1.35 var(--code);
+}
+.lab .cell.edited {
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.lab .edited .origin,
+.lab .edited input {
+  color: var(--blue);
+}
+.lab #actions {
+  gap: 6px;
+}
+.lab #actions button:first-child {
+  background: color-mix(in srgb, var(--blue) 65%, #102f50);
+  color: #fff;
+  border-color: transparent;
+}
+.lab #tip,
+.lab #measure,
+.lab figcaption {
+  font: 13px/1.5 var(--font-sans, var(--font-body, sans-serif));
+  margin: 10px 0 0;
+  color: var(--soft);
+  max-width: none;
+}
+.lab .outputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--paper);
+}
+.lab .outputs > div {
+  min-width: 0;
+  padding: 14px 16px;
+}
+.lab .outputs > div + div {
+  border-left: 1px solid var(--line);
+}
+.lab .overline {
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.lab .overline span {
+  font: 12px var(--code);
+  color: var(--blue);
+}
+.lab pre {
+  color: var(--ink);
+  font: 12px/1.55 var(--code);
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 0;
+  padding: 0;
+  max-height: 255px;
+  overflow: auto;
+  background: transparent;
+}
+.lab details {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding: 12px 0;
+  background: transparent;
+}
+.lab summary {
+  cursor: pointer;
+  color: var(--blue);
+  font: 13px/1.5 var(--code);
+  overflow-wrap: anywhere;
+}
+.lab #clear {
+  margin-top: 10px;
+  font-size: 12px;
+}
+@container (max-width:660px) {
+  .lab .controls {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lab .toolbar label {
+    align-items: start;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+  .lab .toolbar select {
+    width: 100%;
+  }
+  .lab .toolbar label:first-child {
+    flex: 1.35;
+  }
+  .lab .toolbar {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .lab .editor {
+    padding: 12px;
+  }
+  .lab .row {
+    gap: 8px;
+  }
+  .lab .cell {
+    padding: 7px;
+  }
+  .lab .fields:has(> :nth-child(4)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (max-width:490px) {
+  .lab .outputs {
+    display: block;
+  }
+  .lab .outputs > div + div {
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .lab .canvas {
+    padding: 10px;
+  }
+  .lab .ruler {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .lab .stage {
+    min-height: 140px;
+  }
+  .lab .controls button {
+    font-size: 13px;
+  }
+  .lab .row b {
+    width: 100%;
+  }
+  .lab #defLabel {
+    margin-right: auto;
+  }
+  .lab #native {
+    font-size: 11px;
+  }
+}
+
+.lab .product svg {
+  border-radius: 10px;
+}
+.lab #data,
+.lab #css {
+  tab-size: 2;
+}
+.lab .stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab {
+  width: 100%;
+}
+.lab .outputs pre {
+  max-height: 220px;
+}
+.lab .cell input:focus-visible {
+  outline: 0;
+}
+.lab .cell:focus-within {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.lab .stage {
+  overflow: hidden;
+}
+.lab .controls button[aria-pressed="true"] {
+  color: color-mix(in srgb, var(--blue) 68%, var(--ink));
+}
+.lab #native,
+.lab #readout,
+.lab .cell,
+.lab #tip,
+.lab figcaption,
+.lab .toolbar {
+  color: color-mix(in srgb, var(--soft) 72%, var(--ink));
+}
+.lab .cell .unit {
+  font-size: 12px;
+  color: inherit;
+}
+.lab .cell .origin {
+  overflow-wrap: anywhere;
+}
+.lab .outputs pre {
+  scrollbar-width: thin;
+}
+.lab .outputs .overline span,
+.lab summary {
+  color: color-mix(in srgb, var(--blue) 70%, var(--ink));
+}
+</style><!--MIT License
+
+Copyright (c) 2025 Nico Bailon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg><main><header><nav class="top"><strong>Makeswift / Style</strong><a href="../">Overview</a><a href="../runtime/">Runtime</a><a href="#lab">Try the demo</a></nav><h1>Which values should an editor save?</h1><p>A card can show four padding values even when you have edited only one. Resize the container, then change breakpoints to see where each number comes from.</p></header><section class="tour" id="tour"><figure><div class="trace"><div class="track"><button aria-pressed="true"><span class="mini">Step 1</span>Measure</button><button aria-pressed="false"><span class="mini">Step 2</span>Edit</button><button aria-pressed="false"><span class="mini">Step 3</span>Resize</button><button aria-pressed="false"><span class="mini">Step 4</span>Edit tablet</button></div><div aria-live="polite"><div class="scene" ><pre>Card width  480px
+Padding     24px on every side
+Saved       No edits</pre><p>The card’s own CSS sets the padding. The editor can show that measurement without creating a class. The example starts with a padding-only registration.</p><a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/next/components/tests/controls/style-control/server.test.tsx#L31">Untouched styles ↗</a></div><div class="scene" hidden><pre>Left        40px from the desktop edit
+Other sides 24px from the card</pre><p>Enter 40 in the left field. Only the left edge needs an override. Notice that the other three fields still say Measured.</p><a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/css/padding.ts#L35">Padding declarations ↗</a></div><div class="scene" hidden><pre>Card width  340px
+Left        40px saved
+Other sides 16px measured</pre><p>Choose Narrow. The card crosses its 420px container threshold. The active breakpoint stays on Desktop, and the saved data stays the same.</p><a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/state/modules/read-write/box-models.ts#L49">Browser measurements ↗</a></div><div class="scene" hidden><pre>Desktop     40px left
+Tablet      12px right</pre><p>Switch to Tablet. Set the right side to 12. The left side still inherits 40 from Desktop. Reset on Tablet and check that the desktop edit survives.</p><a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/runtimes/react/controls/style.ts#L59">Responsive inheritance ↗</a></div></div></div><figcaption>The container determines what the browser measures. The selected breakpoint determines where an edit is saved.</figcaption></figure><h2>What to verify</h2><div class="proof"><article><h3>Pin a measured value</h3><p>Enter the current top padding again and resize the card. Compare that with focusing and leaving a field unchanged. Only the first action pins the value in this demo.</p><a href="#padding">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/next/components/tests/controls/style-control/server.test.tsx#L37">Single-side override ↗</a></article><article><h3>Follow the border color</h3><p>Set the top border to 6px and choose Narrow. The card changes the color on all four sides. Choose Blue on visible to see how an explicit color changes the output.</p><a href="#border">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/css/border.ts#L67">Border declarations ↗</a></article><article><h3>Group the corners</h3><p>Choose Group all without entering a value. Check that no edits appear. Enter a number to set all four corners, then reset.</p><a href="#radius">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/css/border-radius.ts#L43">Corner declarations ↗</a></article><article><h3>Keep a developer default</h3><p>Enable Developer default, set top padding to zero, then reset. The configured 32px returns. It generates CSS without adding an edit to page data.</p><a href="#padding">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/next/components/tests/controls/style-control/server.test.tsx#L57">Partial defaults and zero ↗</a></article><article><h3>Inspect layout defaults</h3><p>Select Style.All and set Width to 75%. Choose Margin to see how automatic side margins center the card. Resetting the margin keeps the layout class.</p><a href="#width">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/runtime/src/runtimes/react/controls/style.ts#L24">Width and margin ↗</a></article><article><h3>Try text by itself</h3><p>Select One property and Text style. Set a font size, then reset it. Compare the class name with Style.All, which includes layout properties.</p><a href="#text">Try it</a> · <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/packages/controls/src/controls/style/v1/style.ts#L388">Text style detection ↗</a></article></div><div class="notes"><h3>Compatibility and rollout</h3><p>The example uses a real container query and a simplified editor. Compare Current with Legacy v1 to see how existing definitions preserve their resets. <a href="https://github.com/makeswift/makeswift/blob/b3eb0c312a3a5e11fd36dc433296aad2098a0647/.changeset/style-property-defaults.md">Migration example</a><br><br>For a component with a nested target, check which element receives the class. Before the class exists, measurements come from the component root.</p></div><h2>Try each Style property</h2></section><script>const steps=[...document.querySelectorAll(".track button")];steps.forEach((b,i)=>b.onclick=()=>{steps.forEach((s,j)=>s.setAttribute("aria-pressed",String(i===j)));document.querySelectorAll(".scene").forEach((s,j)=>s.hidden=i!==j)})</script><figure class="lab" id="lab">
+  <div
+    class="controls"
+    id="properties"
+    role="group"
+    aria-label="Property"
+  ></div>
+  <div class="toolbar">
+    <label
+      >Registration
+      <select id="scope">
+        <option value="solo">One property</option>
+        <option value="box">Box properties</option>
+        <option value="all">Style.All</option>
+      </select></label
+    >
+    <label
+      >Definition
+      <select id="mode">
+        <option value="current">Current</option>
+        <option value="legacy">Legacy v1</option>
+      </select></label
+    >
+    <label
+      >Breakpoint
+      <select id="device">
+        <option value="desktop">Desktop</option>
+        <option value="tablet">Tablet</option>
+      </select></label
+    >
+  </div>
+  <div class="canvas">
+    <div class="ruler">
+      <label for="width">Container</label
+      ><input
+        id="width"
+        type="range"
+        min="260"
+        max="560"
+        value="480"
+        step="1"
+      /><output id="readout" for="width">480px</output
+      ><button id="resize">Narrow</button>
+    </div>
+    <div class="stage">
+      <div id="fit">
+        <div id="box">
+          <article id="sample">
+            <div class="product">
+              <svg
+                width="78"
+                height="78"
+                viewBox="0 0 92 92"
+                aria-hidden="true"
+              >
+                <rect width="92" height="92" rx="10" fill="#cedfd4" />
+                <path d="M0 57L34 21L62 48L79 35L92 49V92H0Z" fill="#86aa94" />
+                <circle cx="69" cy="20" r="9" fill="#fff3ca" />
+                <path d="M0 72Q26 49 51 67T92 59V92H0Z" fill="#427555" />
+                <path
+                  d="M13 44h43v24H13zM56 50h12l10 11v7H56Z"
+                  fill="#fffcf0"
+                  stroke="#163d39"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+                <path d="M61 54h6l6 7H61Z" fill="#83b9be" />
+                <path
+                  d="M8 51h19M4 58h16"
+                  stroke="#163d39"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <g fill="#163d39">
+                  <circle cx="26" cy="69" r="6" />
+                  <circle cx="66" cy="69" r="6" />
+                </g>
+                <path
+                  d="M33 54h15M43 49l5 5-5 5"
+                  stroke="#c4602c"
+                  fill="none"
+                  stroke-width="2.5"
+                />
+              </svg>
+              <div>
+                <strong>Free shipping</strong><span>On orders over $75</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div id="native"></div>
+  </div>
+  <div class="editor">
+    <div class="row">
+      <b id="fieldTitle"></b
+      ><label id="defLabel"
+        ><input type="checkbox" id="defaults" /> Developer default</label
+      ><button id="reset">Reset</button>
+    </div>
+    <div class="fields" id="fields"></div>
+    <div class="row" id="actions"></div>
+    <div id="tip"></div>
+  </div>
+  <div class="outputs">
+    <div>
+      <div class="overline">Saved edits <span id="editStatus"></span></div>
+      <pre id="data"></pre>
+    </div>
+    <div>
+      <div class="overline">Active CSS <span id="classStatus"></span></div>
+      <pre id="css"></pre>
+    </div>
+  </div>
+  <details>
+    <summary id="signature"></summary>
+    <pre id="registration"></pre>
+    <div id="measure"></div>
+  </details>
+  <figcaption id="caption"></figcaption>
+  <button id="clear">Start over</button>
+</figure>
+<script>(() => {
+  const $ = (id) => document.getElementById(id);
+  const sides = ["Top", "Right", "Bottom", "Left"],
+    corners = ["Top left", "Top right", "Bottom right", "Bottom left"];
+  const names = [
+    "padding",
+    "border",
+    "borderRadius",
+    "width",
+    "margin",
+    "textStyle",
+  ];
+  const icons = [
+    "M3 3h18v18H3z M8 8h8v8H8z",
+    "M3 3h18v18H3z M3 5h18",
+    "M4 20V11a7 7 0 0 1 7-7h9 M4 15h5v5",
+    "M2 4v16M22 4v16M5 12h14M8 9l-3 3 3 3m8 0 3-3-3-3",
+    "M3 3h18v18H3zM2 12h6m8 0h6M12 2v6m0 8v6",
+    "M4 7V4h16v3m-8-3v16m-4 0h8",
+  ];
+  const label = [
+    "Padding",
+    "Border",
+    "Radius",
+    "Width",
+    "Margin",
+    "Text style",
+  ];
+  const prompts = [
+    "Pin the top edge and resize across 420px. The three untouched edges still follow the container. Typing the displayed number also pins it.",
+    "Edit one width and resize. That side keeps its style while CSS still supplies its color. The shared style and color buttons save every visible side.",
+    "Set the top left corner to zero and resize. Other corners stay responsive. Grouping alone writes nothing.",
+    "Width still starts at 100% with a 100% maximum. Reset keeps the class. Change to Style.All to see how layout defaults combine with untouched box styles.",
+    "The existing margin defaults center a narrower card. Add a top margin to see the distance from the container edge. Reset restores 0 auto.",
+    "Text style has no new measurement fallback. Set a font size to create a class, then reset. With Style.All, width and margin keep the class alive.",
+  ];
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  const keys = [
+    sides.map((s) => "padding" + s),
+    sides.map((s) => "border" + s),
+    corners.map((s) => "border" + s.split(" ").map(cap).join("") + "Radius"),
+    ["width"],
+    ["marginTop"],
+    ["fontSize"],
+  ];
+  const px = (value, unit = "px") => ({ value, unit });
+  const length = (v) => (typeof v === "object" ? v.value + v.unit : v);
+  const defaults = [
+    { paddingTop: px(32) },
+    { borderBottom: { width: 5, style: "dashed" } },
+    { borderTopLeftRadius: px(12, "%") },
+  ];
+  const example = [40, 6, 36, 75, 32, 22];
+  const devices = ["desktop", "tablet"];
+  const fresh = () => names.map(() => [{}, {}]);
+  let saved = fresh(),
+    configured = new Set(),
+    grouped = new Set(),
+    i = 0;
+  let device = () => Number($("device").value === "tablet"),
+    legacy = () => $("mode").value === "legacy";
+  const enabled = () =>
+    $("scope").value === "all"
+      ? [0, 1, 2, 3, 4, 5]
+      : $("scope").value === "box"
+        ? [0, 1, 2]
+        : [i];
+  const layout = () => enabled().some((j) => j === 3 || j === 4);
+  const version = () =>
+    legacy() || enabled().every((j) => j === 3 || j === 4) ? 1 : 2;
+  const has = (obj) => Object.keys(obj).length > 0;
+  const configuredFor = (j) =>
+    !legacy() && configured.has(j) ? defaults[j] : {};
+  const current = (j) => (legacy() ? {} : saved[j][device()]);
+  const inherited = (j) => (device() && !legacy() ? saved[j][0] : {});
+  const resolved = (j) => ({
+    ...configuredFor(j),
+    ...inherited(j),
+    ...current(j),
+  });
+  const card = $("sample"),
+    box = $("box"),
+    width = $("width");
+  function packed(j, v) {
+    if (j === 3) return v.width;
+    if (j === 5)
+      return { fontSize: v.fontSize, textTransform: [], fontStyle: [] };
+    if (j === 4)
+      return {
+        ...v,
+        marginRight: "auto",
+        marginBottom: px(0),
+        marginLeft: "auto",
+      };
+    return v;
+  }
+  function entries() {
+    const data = {};
+    for (const j of enabled()) {
+      const list = saved[j].flatMap((e, k) =>
+        has(e) ? [{ deviceId: devices[k], value: packed(j, e) }] : [],
+      );
+      if (list.length && !legacy()) data[names[j]] = list;
+    }
+    return data;
+  }
+  function styles() {
+    const result = {};
+    for (const j of enabled()) {
+      const value = resolved(j);
+      if (j === 3) {
+        result.maxWidth = "100%";
+        result.width = length(value.width ?? "100%");
+        continue;
+      }
+      if (j === 4) {
+        Object.assign(result, {
+          marginTop: length(value.marginTop ?? "0px"),
+          marginRight: "auto",
+          marginBottom: "0px",
+          marginLeft: "auto",
+        });
+        continue;
+      }
+      for (const key of keys[j]) {
+        const v = value[key];
+        if (j === 1) {
+          if (legacy()) result[key] = "0 solid black";
+          else if (v?.color)
+            result[key] = v.width + "px " + v.style + " hsla(214,80%,45%,1)";
+          else if (v) {
+            result[key + "Width"] = v.width + "px";
+            result[key + "Style"] = v.style;
+          }
+        } else if (v) result[key] = length(v);
+        else if (legacy() && j < 3) result[key] = "0px";
+      }
+    }
+    return result;
+  }
+  const printed = (s) => s.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+  function fit() {
+    if (!$("fit")) return;
+    const f = $("fit"),
+      scale = Math.min(1, f.parentElement.clientWidth / Number(width.value));
+    box.style.transform = "scale(" + scale + ")";
+    f.style.width = width.value * scale + "px";
+    f.style.height = Math.ceil(box.offsetHeight * scale) + "px";
+  }
+  function read(key) {
+    const css = getComputedStyle(card);
+    if (i === 1)
+      return (
+        resolved(1)[key] ?? {
+          width: parseFloat(css[key + "Width"]),
+          style: css[key + "Style"],
+          color: null,
+        }
+      );
+    if (i === 3) return resolved(3).width ?? px(100, "%");
+    if (i === 4) return resolved(4).marginTop ?? px(0);
+    if (i === 5) return resolved(5).fontSize;
+    return px(parseFloat(css[key]), css[key].endsWith("%") ? "%" : "px");
+  }
+  const numeric = (v) => v?.width ?? v?.value;
+  function origin(key) {
+    if (legacy() && i < 3) return "Legacy";
+    if (current(i)[key]) return "Saved";
+    if (inherited(i)[key]) return "Desktop";
+    if (configuredFor(i)[key]) return "Default";
+    return i < 3 ? "Measured" : i === 5 ? "Unset" : "Layout";
+  }
+  function update() {
+    const size = Number(width.value),
+      thin = size <= 420;
+    box.style.width = size + "px";
+    $("readout").textContent = size + "px";
+    $("resize").textContent = thin ? "Widen" : "Narrow";
+    $("native").textContent =
+      "Component CSS · " +
+      (thin
+        ? "≤ 420px · 16px padding · 1px border · 8px radius"
+        : "> 420px · 24px padding · 2px border · 20px radius");
+    const css = styles(),
+      data = entries();
+    const active = layout() || has(data) || has(css) || legacy();
+    card.removeAttribute("style");
+    card.className = active ? "ms-example" : "";
+    Object.assign(card.style, css);
+    $("editStatus").textContent = has(data) ? "style::v1" : "None";
+    $("classStatus").textContent = active ? ".ms-example" : "undefined";
+    $("data").textContent = has(data)
+      ? JSON.stringify({ "@@makeswift/type": "style::v1", ...data }, null, 2)
+      : "No saved overrides";
+    $("css").textContent =
+      Object.entries(css)
+        .map(([k, v]) => printed(k) + ": " + v + ";")
+        .join("\n") || (active ? "No declarations here" : "No generated CSS");
+    const props = enabled(),
+      def = Object.fromEntries(
+        props
+          .filter((j) => has(configuredFor(j)))
+          .map((j) => [names[j], configuredFor(j)]),
+      );
+    const propertyText =
+      props.length === 6
+        ? "Style.All"
+        : "[" + props.map((j) => "Style." + cap(names[j])).join(", ") + "]";
+    $("signature").textContent =
+      "View registration · v" +
+      version() +
+      " · " +
+      (version() === 1 || layout() ? "string" : "string | undefined");
+    $("registration").textContent = legacy()
+      ? "Previously serialized definition\nversion: 1\nproperties: " +
+        propertyText
+      : "Style({\n  properties: " +
+        propertyText +
+        (has(def)
+          ? ",\n  defaultValue: " +
+            JSON.stringify(def, null, 2).replaceAll("\n", "\n  ")
+          : "") +
+        "\n})";
+    const computed = getComputedStyle(card);
+    $("measure").textContent =
+      "Computed on this card · " +
+      keys[i].map((k) => printed(k) + " " + computed[k]).join(" · ");
+    $("fieldTitle").textContent = label[i] + (i === 1 ? " width" : "");
+    $("defLabel").hidden = i > 2 || legacy();
+    $("defaults").checked = configured.has(i);
+    $("reset").disabled = !has(current(i));
+    $("reset").title =
+      "Remove " + label[i].toLowerCase() + " edits on " + devices[device()];
+    $("tip").textContent = legacy()
+      ? "Comparison of untouched v1 definitions. Box properties receive zero resets. Switch to Current to resume your edits."
+      : prompts[i];
+    $("caption").textContent =
+      "The card uses real container queries. This model shows the active breakpoint’s declarations and simulates editor writes. Each property keeps its own edits. Reset clears the selected property at this breakpoint.";
+    const groupedNow = grouped.has(i);
+    const inputs = Array.from($("fields").querySelectorAll("input"));
+    inputs.forEach((el, k) => {
+      const key = keys[i][k],
+        v = read(key),
+        mixed =
+          groupedNow &&
+          keys[i].some((t) => JSON.stringify(read(t)) !== JSON.stringify(v));
+      if (el.dataset.dirty) return;
+      el.value = mixed ? "" : (numeric(v) ?? "");
+      el.placeholder = mixed ? "Mixed" : "—";
+      el.dataset.unit = mixed ? "px" : (v?.unit ?? "px");
+      el.parentElement.querySelector(".unit").textContent = el.dataset.unit;
+      const src = groupedNow
+        ? [...new Set(keys[i].map(origin))]
+        : [origin(key)];
+      el.parentElement.querySelector(".origin").textContent = src.join(" + ");
+      el.parentElement.classList.toggle("edited", src.includes("Saved"));
+    });
+    const primary = $("actions").firstElementChild;
+    if (primary && !legacy()) {
+      const unit = grouped.has(i) ? "px" : (read(keys[i][0])?.unit ?? "px");
+      primary.textContent = primary.textContent.replace(/(px|%)$/, unit);
+      primary.onclick = () => write(0, example[i], unit);
+    }
+    fit();
+  }
+  function write(k, n, unit) {
+    const val =
+      i === 3
+        ? Math.min(100, Math.max(45, n))
+        : i === 5
+          ? Math.max(10, Math.min(32, n))
+          : Math.max(0, Math.min(i === 1 ? 14 : 64, n));
+    for (const key of grouped.has(i) ? keys[i] : [keys[i][k]]) {
+      current(i)[key] =
+        i === 1
+          ? { ...read(key), width: val }
+          : px(val, unit ?? (i === 3 ? "%" : "px"));
+    }
+    update();
+  }
+  function action(title, fn) {
+    const b = document.createElement("button");
+    b.textContent = title;
+    b.onclick = fn;
+    $("actions").append(b);
+  }
+  function fields() {
+    const labels = grouped.has(i)
+      ? [i === 2 ? "All corners" : "All sides"]
+      : i === 2
+        ? corners
+        : i === 3
+          ? ["Width"]
+          : i === 4
+            ? ["Top"]
+            : i === 5
+              ? ["Font size"]
+              : sides;
+    $("fields").replaceChildren();
+    labels.forEach((name, k) => {
+      const l = document.createElement("label");
+      l.className = "cell";
+      l.innerHTML =
+        "<span>" +
+        name +
+        '</span><span></span><input type="number" aria-label="' +
+        name +
+        '" step="any"><span class="unit"></span><span class="origin"></span>';
+      const el = l.querySelector("input");
+      el.min = i === 3 ? "45" : i === 5 ? "10" : "0";
+      el.max = i === 3 ? "100" : i === 1 ? "14" : i === 5 ? "32" : "64";
+      el.title = "Demo range " + el.min + "–" + el.max;
+      el.disabled = legacy();
+      el.oninput = () => (el.dataset.dirty = "true");
+      el.onfocus = () => el.select();
+      el.onkeydown = (e) => {
+        if (e.key === "Escape") {
+          delete el.dataset.dirty;
+          update();
+          el.blur();
+        } else if (e.key === "Enter") el.blur();
+      };
+      el.onblur = () => {
+        if (!el.dataset.dirty) return;
+        delete el.dataset.dirty;
+        if (el.value !== "" && Number.isFinite(el.valueAsNumber))
+          write(k, el.valueAsNumber, el.dataset.unit);
+        else update();
+      };
+      $("fields").append(l);
+    });
+    $("actions").replaceChildren();
+    update();
+    if (!legacy()) {
+      const unit = grouped.has(i) ? "px" : (read(keys[i][0])?.unit ?? "px");
+      const target = grouped.has(i) ? "all" : labels[0].toLowerCase();
+      action("Set " + target + " to " + example[i] + unit, () =>
+        write(0, example[i], unit),
+      );
+      if (i < 3) action("Set zero", () => write(0, 0, read(keys[i][0])?.unit));
+      if (i === 1 || i === 2)
+        action(grouped.has(i) ? "Separate" : "Group all", () => {
+          if (grouped.has(i)) grouped.delete(i);
+          else grouped.add(i);
+          fields();
+        });
+      if (i === 1) {
+        const change = (v) => {
+          for (const key of keys[i]) {
+            const side = read(key);
+            if (side.width) current(1)[key] = { ...side, ...v };
+          }
+          update();
+        };
+        action("Dash visible", () => change({ style: "dashed" }));
+        action("Blue on visible", () =>
+          change({
+            color: {
+              type: "inline",
+              hue: 214,
+              saturation: 80,
+              lightness: 45,
+              alpha: 1,
+            },
+          }),
+        );
+      }
+    }
+    for (const [j, b] of Array.from($("properties").children).entries())
+      b.setAttribute("aria-pressed", String(i === j));
+    update();
+  }
+  const paths = ["padding", "border", "radius", "width", "margin", "text"];
+  label.forEach((name, j) => {
+    const b = document.createElement("button");
+    b.innerHTML =
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="' +
+      icons[j] +
+      '"/></svg>' +
+      name;
+    b.onclick = () => choose(j);
+    $("properties").append(b);
+  });
+  function choose(j) {
+    i = j;
+    if (i > 2 && $("scope").value === "box") $("scope").value = "solo";
+    fields();
+  }
+  $("device").onchange = fields;
+  $("mode").onchange = fields;
+  $("scope").onchange = () =>
+    choose($("scope").value === "box" && i > 2 ? 0 : i);
+  $("defaults").onchange = () => {
+    if ($("defaults").checked) configured.add(i);
+    else configured.delete(i);
+    fields();
+  };
+  $("reset").onclick = () => {
+    saved[i][device()] = {};
+    fields();
+  };
+  width.oninput = update;
+  $("resize").onclick = () => {
+    width.value = Number(width.value) <= 420 ? 480 : 340;
+    update();
+  };
+  $("clear").onclick = () => {
+    saved = fresh();
+    configured.clear();
+    grouped.clear();
+    width.value = 480;
+    for (const id of ["mode", "device", "scope"]) $(id).selectedIndex = 0;
+    fields();
+  };
+  new ResizeObserver(fit).observe($("fit").parentElement);
+  function jump() {
+    const j = paths.indexOf(location.hash.slice(1));
+    if (j >= 0) {
+      choose(j);
+      if (document.querySelector(".tour"))
+        $("lab").scrollIntoView({ block: "start" });
+    }
+  }
+  document.querySelectorAll('.proof a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (a.hash === location.hash) {
+        e.preventDefault();
+        jump();
+      }
+    });
+  });
+  window.addEventListener("hashchange", jump);
+  fields();
+  jump();
+})();
+</script><p>Review snapshot · <a href="https://github.com/makeswift/makeswift/pull/1522">Makeswift #1522</a> · <a href="https://github.com/makeswift/makeswift/commit/b3eb0c312a3a5e11fd36dc433296aad2098a0647">b3eb0c3</a></p><footer><p>Illustrative Card with custom responsive border and radius rules. The demo simulates the controls with a limited range of example values. No page data is stored. <a href="https://github.com/nicobailon/visual-explainer">Visual Explainer</a></p></footer></main>
+</body></html>

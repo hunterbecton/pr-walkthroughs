@@ -1,0 +1,123 @@
+<figure class="lab" id="lab">
+  <div
+    class="controls"
+    id="properties"
+    role="group"
+    aria-label="Property"
+  ></div>
+  <div class="toolbar">
+    <label
+      >Registration
+      <select id="scope">
+        <option value="solo">One property</option>
+        <option value="box">Box properties</option>
+        <option value="all">Style.All</option>
+      </select></label
+    >
+    <label
+      >Definition
+      <select id="mode">
+        <option value="current">Current</option>
+        <option value="legacy">Legacy v1</option>
+      </select></label
+    >
+    <label
+      >Breakpoint
+      <select id="device">
+        <option value="desktop">Desktop</option>
+        <option value="tablet">Tablet</option>
+      </select></label
+    >
+  </div>
+  <div class="canvas">
+    <div class="ruler">
+      <label for="width">Container</label
+      ><input
+        id="width"
+        type="range"
+        min="260"
+        max="560"
+        value="480"
+        step="1"
+      /><output id="readout" for="width">480px</output
+      ><button id="resize">Narrow</button>
+    </div>
+    <div class="stage">
+      <div id="fit">
+        <div id="box">
+          <article id="sample">
+            <div class="product">
+              <svg
+                width="78"
+                height="78"
+                viewBox="0 0 92 92"
+                aria-hidden="true"
+              >
+                <rect width="92" height="92" rx="10" fill="#cedfd4" />
+                <path d="M0 57L34 21L62 48L79 35L92 49V92H0Z" fill="#86aa94" />
+                <circle cx="69" cy="20" r="9" fill="#fff3ca" />
+                <path d="M0 72Q26 49 51 67T92 59V92H0Z" fill="#427555" />
+                <path
+                  d="M13 44h43v24H13zM56 50h12l10 11v7H56Z"
+                  fill="#fffcf0"
+                  stroke="#163d39"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                />
+                <path d="M61 54h6l6 7H61Z" fill="#83b9be" />
+                <path
+                  d="M8 51h19M4 58h16"
+                  stroke="#163d39"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <g fill="#163d39">
+                  <circle cx="26" cy="69" r="6" />
+                  <circle cx="66" cy="69" r="6" />
+                </g>
+                <path
+                  d="M33 54h15M43 49l5 5-5 5"
+                  stroke="#c4602c"
+                  fill="none"
+                  stroke-width="2.5"
+                />
+              </svg>
+              <div>
+                <strong>Free shipping</strong><span>On orders over $75</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div id="native"></div>
+  </div>
+  <div class="editor">
+    <div class="row">
+      <b id="fieldTitle"></b
+      ><label id="defLabel"
+        ><input type="checkbox" id="defaults" /> Developer default</label
+      ><button id="reset">Reset</button>
+    </div>
+    <div class="fields" id="fields"></div>
+    <div class="row" id="actions"></div>
+    <div id="tip"></div>
+  </div>
+  <div class="outputs">
+    <div>
+      <div class="overline">Saved edits <span id="editStatus"></span></div>
+      <pre id="data"></pre>
+    </div>
+    <div>
+      <div class="overline">Active CSS <span id="classStatus"></span></div>
+      <pre id="css"></pre>
+    </div>
+  </div>
+  <details>
+    <summary id="signature"></summary>
+    <pre id="registration"></pre>
+    <div id="measure"></div>
+  </details>
+  <figcaption id="caption"></figcaption>
+  <button id="clear">Start over</button>
+</figure>
